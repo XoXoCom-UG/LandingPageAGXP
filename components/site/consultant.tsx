@@ -12,22 +12,23 @@ import { IconArrow } from "@/components/site/icons";
  *      lib/consulting-planner.ts) — methods that cannot fit are taken out, the
  *      rest ranked, and each selected method comes with a priority, a reason
  *      and the decision it supports; missing information becomes questions.
- * The bakery content is the app's sample prompt, so it is illustrative.
+ * The example builds on the app's sales-team sample prompt; it is illustrative.
  */
 const FACTS = [
-  { fact: "12 bakeries, 80 employees", quote: "We run 12 bakeries with 80 employees" },
-  { fact: "Too much bread thrown away", quote: "we throw away too much bread" },
-  { fact: "Live within 3 months", quote: "live within three months" },
+  { fact: "15 salespeople", quote: "Our 15 salespeople" },
+  { fact: "Every quote written by hand", quote: "write every quote by hand" },
+  { fact: "ERP and customer data must stay safe", quote: "without putting our ERP or customer data at risk" },
 ];
 
 const PLAN = [
-  { name: "Problem Framing", prio: "essential", why: "Turns “too much bread” into a number to beat." },
-  { name: "Data Readiness", prio: "essential", why: "Checks if sales data can carry a forecast." },
-  { name: "Model Options", prio: "essential", why: "Compares simple and ML forecasts." },
+  { name: "Capability Maturity", prio: "essential", why: "Where sales and IT really stand today." },
+  { name: "Use-Case Prioritization", prio: "essential", why: "Which quotes AI should draft first." },
+  { name: "Risk Register", prio: "essential", why: "Your ERP and customer data, protected by design." },
+  { name: "Roadmap", prio: "essential", why: "From a pilot in March to the whole team." },
   { name: "Lexicon", prio: "supporting", why: "Explains every term on the way." },
 ];
 
-const LEFT_OUT = ["Competitor Benchmark", "Lean Canvas", "SWOT"];
+const LEFT_OUT = ["Lean Canvas", "MVP Core Loop", "Competitor Benchmark"];
 
 export function Consultant() {
   return (
@@ -50,7 +51,7 @@ export function Consultant() {
           <p className="gen-step"><span>1</span> Reads your project</p>
           <div className="gen-block">
             <p className="gen-label">Goal</p>
-            <p className="gen-value">Predict how much each shop should bake</p>
+            <p className="gen-value">Generative AI drafts sales quotes — safely</p>
           </div>
           <div className="gen-block">
             <p className="gen-label">Facts — only your words</p>
@@ -62,6 +63,11 @@ export function Consultant() {
                 </li>
               ))}
             </ul>
+          </div>
+          <div className="gen-block gen-assume">
+            <p className="gen-label">Assumption — kept apart</p>
+            <p>Many quotes reuse the same structure</p>
+            <Tag tone="violet">to confirm</Tag>
           </div>
           <div className="gen-row">
             <span className="gen-label">Budget</span>
@@ -75,15 +81,15 @@ export function Consultant() {
         <div className="card gen-card gen-center">
           <p className="gen-step"><span>2</span> Builds your consultant</p>
           <div className="consultant-badge">
-            <span className="avatar avatar-lg">DS</span>
-            <b>Data Scientist</b>
-            <span>for demand forecasting in bakeries</span>
+            <span className="avatar avatar-lg">DT</span>
+            <b>Digital Transformation Manager</b>
+            <span>for generative AI in B2B sales</span>
           </div>
           <div className="gen-chips">
-            <span className="chip">Retail bakeries</span>
-            <span className="chip">Daily demand</span>
-            <span className="chip">12 shops</span>
-            <span className="chip">3-month launch</span>
+            <span className="chip">B2B sales</span>
+            <span className="chip">Quote drafting</span>
+            <span className="chip">ERP-safe</span>
+            <span className="chip">Pilot by March</span>
           </div>
           <p className="gen-foot">Generated for this project — not picked from a menu.</p>
         </div>
@@ -98,7 +104,7 @@ export function Consultant() {
             <i />
             <span>fit checked</span>
             <i />
-            <b>4 chosen</b>
+            <b>5 chosen</b>
           </div>
           <ol className="plan-list">
             {PLAN.map(m => (

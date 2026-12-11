@@ -3,6 +3,9 @@ import { Hero } from "@/components/site/hero";
 import { Features } from "@/components/site/features";
 import { Method } from "@/components/site/method";
 import { Consultant } from "@/components/site/consultant";
+import { Proof } from "@/components/site/proof";
+import { Compare } from "@/components/site/compare";
+import { Closing } from "@/components/site/closing";
 import { Sovereignty } from "@/components/site/sovereignty";
 import { Enterprise } from "@/components/site/enterprise";
 import { Footer } from "@/components/site/footer";
@@ -20,11 +23,14 @@ export default function Page() {
       <Nav />
       <main id="top">
         <Hero />
+        <Proof />
         <Consultant />
         <Features />
         <Method />
+        <Compare />
         <Sovereignty />
         <Enterprise />
+        <Closing />
       </main>
       <Footer />
     </>

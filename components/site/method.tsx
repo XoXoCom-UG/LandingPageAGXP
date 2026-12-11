@@ -16,18 +16,18 @@ export function Method() {
       <ol className="steps">
         <Step n={1} title="Context intake" line="Your challenge, in your own words.">
           <div className="mini-pad">
-            <span>We throw away too much bread<i className="caret" /></span>
+            <span>AI should draft our sales quotes<i className="caret" /></span>
             <b>Run</b>
           </div>
         </Step>
 
         <Step n={2} title="Consultant routing" line="The right expert and methods, assigned.">
           <div className="mini-plan">
-            <Tag tone="blue">Data Scientist</Tag>
+            <Tag tone="blue">Transformation Manager</Tag>
             <ol>
-              <li><span>1</span>Problem Framing</li>
-              <li><span>2</span>Data Readiness</li>
-              <li><span>3</span>Model Options</li>
+              <li><span>1</span>Capability Maturity</li>
+              <li><span>2</span>Use-Case Prioritization</li>
+              <li><span>3</span>Risk Register</li>
             </ol>
           </div>
         </Step>
@@ -45,8 +45,8 @@ export function Method() {
 
         <Step n={4} title="Structured questions" line="It asks what is missing. The blueprint follows.">
           <div className="mini-refine">
-            <p className="msg msg-agent">How many loaves does one shop throw away a day?</p>
-            <p className="msg msg-user">About 40.</p>
+            <p className="msg msg-agent">How many quotes a week, and how long does one take?</p>
+            <p className="msg msg-user">120. About 45 minutes.</p>
           </div>
         </Step>
       </ol>

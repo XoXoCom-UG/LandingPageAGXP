@@ -5,17 +5,18 @@ import { Tag } from "@/components/site/ui";
  * The hero: the promise, two buttons, and one product panel that shows the
  * whole flow as the app runs it today (Start workflow, agxp-frontend
  * 2026-12-11) — one prompt goes in, the app picks the consultant and its
- * methods, and every method is drafted from that prompt. The example is the
- * app's own "Less bread thrown away" success example (lib/success-examples.ts)
- * with the Data Scientist's real primary methods. The eye-catcher is static: a
- * spectrum of light behind the panel, drawn once in CSS.
+ * methods, and every method is drafted from that prompt. The example builds on
+ * the app's "AI assistant for the sales team" sample prompt
+ * (lib/success-examples.ts), with methods the Digital Transformation Manager
+ * really has (lib/agent-types.ts). Illustrative — the caption says so. The
+ * eye-catcher is static: a spectrum of light behind the panel, drawn in CSS.
  */
-const METHODS = ["Problem Framing", "Data Readiness", "Model Options", "Lexicon"];
+const METHODS = ["Capability Maturity", "Use-Case Prioritization", "Risk Register", "Roadmap"];
 
 const SECTIONS = [
-  { name: "Problem Framing", pct: 80, tone: "green", state: "drafted" },
-  { name: "Data Readiness", pct: 55, tone: "amber", state: "1 question open" },
-  { name: "Model Options", pct: 70, tone: "green", state: "drafted" },
+  { name: "Capability Maturity", pct: 75, tone: "green", state: "drafted" },
+  { name: "Use-Case Prioritization", pct: 60, tone: "amber", state: "1 question open" },
+  { name: "Risk Register", pct: 70, tone: "green", state: "drafted" },
 ] as const;
 
 export function Hero() {
@@ -53,13 +54,14 @@ export function Hero() {
           <div
             className="flow"
             role="img"
-            aria-label="Example: one prompt goes in, AgentiX picks a Data Scientist and four methods, and drafts every method from the prompt"
+            aria-label="Example: one prompt goes in, AgentiX assigns a Digital Transformation Manager and four methods, and drafts every method from the prompt"
           >
             <div className="flow-col">
               <p className="flow-head">Input challenge</p>
               <blockquote className="flow-quote">
-                &bdquo;We run 12 bakeries with 80 employees, and today we throw away too much bread. We
-                want AI to predict how much each shop should bake every day.&ldquo;
+                &bdquo;We are a 250-person industrial supplier. Our 15 salespeople write every quote by
+                hand. We want generative AI to draft them — without putting our ERP or customer data at
+                risk. Pilot by March.&ldquo;
               </blockquote>
               <div className="flow-run">
                 <span>Run</span>
@@ -72,8 +74,8 @@ export function Hero() {
                 Assigned consultant <span className="flow-meta">chosen for you</span>
               </p>
               <div className="flow-result">
-                <b>Data Scientist</b>
-                <Tag tone="blue">Data &amp; ML</Tag>
+                <b>Digital Transformation Manager</b>
+                <Tag tone="blue">AI</Tag>
               </div>
               <ol className="method-list">
                 {METHODS.map((m, i) => (
@@ -83,7 +85,7 @@ export function Hero() {
                   </li>
                 ))}
               </ol>
-              <p className="flow-foot">4 of 86 methods, picked for this project</p>
+              <p className="flow-foot">Picked from 86 methods for this project</p>
             </div>
 
             <div className="flow-col">
