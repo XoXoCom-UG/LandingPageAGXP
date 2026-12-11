@@ -7,21 +7,21 @@ import { Section, Tag } from "@/components/site/ui";
 export function Method() {
   return (
     <Section
-      id="how"
-      kicker="How it works"
-      path="/how-it-works"
-      title="From one prompt to a finished plan."
-      lede="Four steps. Only the first one is yours."
+      id="method"
+      kicker="Our Method"
+      path="/method"
+      title="Not a prompt. A methodology."
+      lede="How AgentiX turns an unstructured problem into a plan you can act on. Only the first step is yours."
     >
       <ol className="steps">
-        <Step n={1} title="Describe" line="Your problem, in your own words.">
+        <Step n={1} title="Context intake" line="Your challenge, in your own words.">
           <div className="mini-pad">
             <span>We throw away too much bread<i className="caret" /></span>
             <b>Run</b>
           </div>
         </Step>
 
-        <Step n={2} title="Plan" line="Consultant and methods, chosen for you.">
+        <Step n={2} title="Consultant routing" line="The right expert and methods, assigned.">
           <div className="mini-plan">
             <Tag tone="blue">Data Scientist</Tag>
             <ol>
@@ -32,7 +32,7 @@ export function Method() {
           </div>
         </Step>
 
-        <Step n={3} title="Write" line="Every method drafted from your prompt.">
+        <Step n={3} title="Blueprint generation" line="Every method drafted from your prompt.">
           <div className="mini-doc">
             {[80, 55, 70].map((w, i) => (
               <div key={i}>
@@ -43,10 +43,10 @@ export function Method() {
           </div>
         </Step>
 
-        <Step n={4} title="Refine" line="Answer, refine, rewrite — it keeps up.">
+        <Step n={4} title="Structured questions" line="It asks what is missing. The blueprint follows.">
           <div className="mini-refine">
-            <p className="msg msg-user">About 40 per shop.</p>
-            <div className="doc-actions"><span>Refine</span><span>Write again</span></div>
+            <p className="msg msg-agent">How many loaves does one shop throw away a day?</p>
+            <p className="msg msg-user">About 40.</p>
           </div>
         </Step>
       </ol>

@@ -1,12 +1,11 @@
 import { Logo } from "@/components/brand/logo";
-import { BETA_REQUEST } from "@/lib/links";
+import { DEMO_REQUEST } from "@/lib/links";
 
 const LINKS = [
   { href: "#features", label: "Features" },
-  { href: "#how", label: "How it works" },
-  { href: "#examples", label: "Examples" },
-  { href: "#data", label: "Your Data" },
-  { href: "#access", label: "Access" },
+  { href: "#method", label: "Our Method" },
+  { href: "#sovereignty", label: "Sovereignty" },
+  { href: "#enterprise", label: "Enterprise" },
 ];
 
 export function Nav() {
@@ -23,8 +22,8 @@ export function Nav() {
             </a>
           ))}
         </nav>
-        <a href={BETA_REQUEST} className="btn btn-ghost btn-sm">
-          Request a beta key
+        <a href={DEMO_REQUEST} className="btn btn-ghost btn-sm">
+          Request a demo
         </a>
       </div>
     </header>

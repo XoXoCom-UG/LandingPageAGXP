@@ -3,13 +3,13 @@ import { Hero } from "@/components/site/hero";
 import { Features } from "@/components/site/features";
 import { Method } from "@/components/site/method";
 import { Examples } from "@/components/site/examples";
-import { Data } from "@/components/site/data";
-import { Access } from "@/components/site/access";
+import { Sovereignty } from "@/components/site/sovereignty";
+import { Enterprise } from "@/components/site/enterprise";
 import { Footer } from "@/components/site/footer";
 
 /**
- * One static page, read top to bottom: what it is, what it does, how it works,
- * what a first prompt leads to, what happens to your data, how to get in. No
+ * One static page in the sections of the strategy board (Agentix 6.12.):
+ * Features, Our Method, Sovereignty, Enterprise — plus the app's examples. No
  * WebGL, no scroll effects, no entrance animations — the product panels carry
  * the page.
  */
@@ -22,8 +22,8 @@ export default function Page() {
         <Features />
         <Method />
         <Examples />
-        <Data />
-        <Access />
+        <Sovereignty />
+        <Enterprise />
       </main>
       <Footer />
     </>

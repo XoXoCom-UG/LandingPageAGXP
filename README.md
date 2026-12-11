@@ -23,15 +23,21 @@ a conservative German SME and still catches the eye.
   in `components/site/` is a server component; the page is prerendered.
 - **One eye-catcher**, and it is static: the blue–violet–amber spectrum behind
   the hero panel (`.spectrum` in `app/globals.css`), drawn once in CSS.
-- **Sections:** hero with a product panel → Features (`/features`) → How it
-  works (`/how-it-works`) → Examples → Your Data (`/data`) → Access (`/beta`).
+- **Sections, as on the strategy board (Agentix 6.12.):** hero → Features
+  (`/features`: consultant directory, domain flexibility, export, workspace) →
+  Our Method (`/method`) → Examples → Sovereignty (`/sovereignty`) →
+  Enterprise (`/enterprise`). The board's design is not copied, its sections are.
+- **Claims from the board left out on purpose:** zero data retention, EU-only
+  hosting, Jira/Confluence export, a security brief PDF and an enterprise SLA.
+  None is true today (Anthropic and Vercel are in the USA, the Supabase region is
+  open). Add them in `sovereignty.tsx` / `enterprise.tsx` once they are.
 - **Content follows the app as it works since the Start workflow refactor**
   (agxp-frontend, 2026-12-10/11): one prompt, the app chooses the consultant
   and the methods, and drafts the "Consulting Methods" document. The profiles
   and method names come from `lib/agent-types.ts` and `lib/method-registry.ts`
   (86 methods), the examples from `lib/success-examples.ts`, the plan limits
   from `lib/plans.ts`. If those change, change `components/site/features.tsx`,
-  `examples.tsx`, `hero.tsx` and `access.tsx`.
+  `examples.tsx`, `hero.tsx` and `enterprise.tsx`.
 
 ## Legal (Germany / EU)
 

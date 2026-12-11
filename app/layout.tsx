@@ -17,9 +17,9 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://agentixprojects.com"),
-  title: "AgentiX Projects — Describe your project. AgentiX does the consulting.",
+  title: "AgentiX Projects — AI consulting, automated to the right expert",
   description:
-    "Type your challenge in your own words. AgentiX chooses the right consultant, picks the consulting methods your project needs and writes the whole document for you.",
+    "Enter your IT, AI or business challenge. AgentiX analyses it, assigns the right consultant and methods, and writes the blueprint for you.",
   applicationName: "AgentiX Projects",
   keywords: [
     "AgentiX Projects",

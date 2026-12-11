@@ -1,5 +1,5 @@
 import { Section, Tag } from "@/components/site/ui";
-import { IconGlobe, IconLayers, IconPhone, IconUser } from "@/components/site/icons";
+import { IconDoc, IconGlobe, IconLayers, IconPhone, IconUser } from "@/components/site/icons";
 
 /**
  * Features, shown rather than described: one picture of the workspace as the
@@ -17,6 +17,29 @@ const STATS = [
   { icon: <IconPhone size={18} />, big: "Web · App", small: "on iPhone and Android, too" },
 ];
 
+/** A slice of the nine expertise profiles (agxp-frontend lib/agent-types.ts). */
+const DIRECTORY = [
+  { name: "Strategy Consultant", focus: "Strategy & AI transformation", tag: "Strategy", tone: "violet" },
+  { name: "Business Analyst", focus: "Requirements & processes", tag: "Business", tone: "amber" },
+  { name: "Solution Architect", focus: "Systems & integration", tag: "IT", tone: "blue" },
+  { name: "Data Scientist", focus: "Data & machine learning", tag: "AI", tone: "green" },
+  { name: "Change Manager", focus: "Change & adoption", tag: "People", tone: "violet" },
+] as const;
+
+const DOMAINS = [
+  { tab: "IT projects", example: "Replace the Excel lists with a CRM", who: "Business Analyst" },
+  { tab: "AI integration", example: "Forecast how much bread each shop bakes", who: "Data Scientist" },
+  { tab: "Business", example: "Plan a lean first product on a fixed budget", who: "Startup CTO" },
+];
+
+/** What the document view in the app offers (components/layout/deliverable-view.tsx). */
+const EXPORTS = [
+  { name: "Word", ext: ".docx" },
+  { name: "Markdown", ext: ".md" },
+  { name: "Print / PDF", ext: "print" },
+  { name: "Copy", ext: "text" },
+];
+
 const LEGEND = [
   "Your consultant asks, you answer",
   "Every method written for you",
@@ -30,9 +53,63 @@ export function Features() {
       id="features"
       kicker="Features"
       path="/features"
-      title="It does the work for you."
-      lede="You bring the problem. AgentiX brings the consultant, the plan and the document."
+      title="Built for complex decisions."
+      lede="From the first description of your problem to a blueprint you can act on — in one platform."
     >
+      <div className="cards-3">
+        <div className="card">
+          <h3 className="card-title">Consultant directory</h3>
+          <p className="card-note">Nine expertise profiles. The right one is assigned to your project.</p>
+          <ul className="directory">
+            {DIRECTORY.map(d => (
+              <li key={d.name}>
+                <span className="avatar">{d.name.split(" ").map(w => w[0]).join("").slice(0, 2)}</span>
+                <span className="dir-text">
+                  <b>{d.name}</b>
+                  <span>{d.focus}</span>
+                </span>
+                <Tag tone={d.tone}>{d.tag}</Tag>
+              </li>
+            ))}
+          </ul>
+          <p className="card-foot">+ 4 more profiles</p>
+        </div>
+
+        <div className="card">
+          <h3 className="card-title">Domain flexibility</h3>
+          <p className="card-note">IT, AI or business — the same platform for each.</p>
+          <div className="domain-tabs" aria-hidden="true">
+            {DOMAINS.map((d, i) => (
+              <span key={d.tab} className={i === 0 ? "is-on" : undefined}>{d.tab}</span>
+            ))}
+          </div>
+          <ul className="domains">
+            {DOMAINS.map(d => (
+              <li key={d.tab}>
+                <span className="domain-label">{d.tab}</span>
+                <b>{d.example}</b>
+                <span className="domain-who">→ {d.who}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="card">
+          <h3 className="card-title">Export</h3>
+          <p className="card-note">Take the blueprint into your own tools.</p>
+          <ul className="exports">
+            {EXPORTS.map(e => (
+              <li key={e.name}>
+                <IconDoc size={22} />
+                <b>{e.name}</b>
+                <Tag tone="green">{e.ext}</Tag>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <p className="subhead">Inside the workspace</p>
       <div className="window" role="img" aria-label="The AgentiX workspace: chat with the consultant on the left, the Consulting Methods document on the right">
         <div className="window-bar" aria-hidden="true">
           <span className="window-dots"><i /><i /><i /></span>

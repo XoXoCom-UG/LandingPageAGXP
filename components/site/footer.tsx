@@ -11,13 +11,14 @@ export function Footer() {
       <div className="shell footer-row">
         <div className="footer-brand">
           <Logo size={22} />
-          <p>Describe your project. AgentiX does the consulting.</p>
+          <p>AI consulting, automated to the right expert.</p>
         </div>
         <nav className="footer-links" aria-label="Footer">
           <a href="#features">Features</a>
-          <a href="#how">How it works</a>
+          <a href="#method">Our Method</a>
           <a href="#examples">Examples</a>
-          <a href="#data">Your Data</a>
+          <a href="#sovereignty">Sovereignty</a>
+          <a href="#enterprise">Enterprise</a>
           <a href={BETA_REQUEST}>Request a beta key</a>
           {LEGAL_LINKS.map(l => (
             <a key={l.href} href={l.href}>

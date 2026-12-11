@@ -1,4 +1,4 @@
-import { BETA_REQUEST } from "@/lib/links";
+import { DEMO_REQUEST } from "@/lib/links";
 import { Tag } from "@/components/site/ui";
 
 /**
@@ -28,21 +28,22 @@ export function Hero() {
         </p>
 
         <h1 className="h1">
-          Describe your project.
+          AI Consulting.
           <br />
-          AgentiX does the consulting.
+          Automated to the Right Expert.
         </h1>
 
         <p className="hero-sub">
-          Type your challenge. AgentiX picks the consultant and the methods — and writes the document.
+          Enter your IT, AI or business challenge. AgentiX analyses it, assigns the right consultant
+          and writes the blueprint.
         </p>
 
         <div className="hero-cta">
-          <a href={BETA_REQUEST} className="btn btn-primary">
-            Request a beta key
+          <a href={DEMO_REQUEST} className="btn btn-primary">
+            Request a demo
           </a>
-          <a href="#how" className="btn btn-ghost">
-            See how it works
+          <a href="#features" className="btn btn-ghost">
+            Explore the consultants
           </a>
         </div>
 
@@ -55,7 +56,7 @@ export function Hero() {
             aria-label="Example: one prompt goes in, AgentiX picks a Data Scientist and four methods, and drafts every method from the prompt"
           >
             <div className="flow-col">
-              <p className="flow-head">Your prompt</p>
+              <p className="flow-head">Input challenge</p>
               <blockquote className="flow-quote">
                 &bdquo;We run 12 bakeries with 80 employees, and today we throw away too much bread. We
                 want AI to predict how much each shop should bake every day.&ldquo;
@@ -68,7 +69,7 @@ export function Hero() {
 
             <div className="flow-col">
               <p className="flow-head">
-                Your consultant <span className="flow-meta">chosen for you</span>
+                Assigned consultant <span className="flow-meta">chosen for you</span>
               </p>
               <div className="flow-result">
                 <b>Data Scientist</b>
@@ -86,7 +87,7 @@ export function Hero() {
             </div>
 
             <div className="flow-col">
-              <p className="flow-head">Your document</p>
+              <p className="flow-head">Blueprint</p>
               <ul className="doc-sections">
                 {SECTIONS.map(s => (
                   <li key={s.name}>
