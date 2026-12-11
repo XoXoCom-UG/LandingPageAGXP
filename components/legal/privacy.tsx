@@ -8,12 +8,9 @@ import { BETA_EMAIL } from "@/lib/links";
  * Written against what this site actually does, not from a template:
  *  - Hosting: Vercel (see README). Request logs are the only processing that
  *    happens without the visitor doing anything.
- *  - No cookies. localStorage holds the theme and accent, and only once the
- *    visitor picks one (lib/theme.tsx).
+ *  - No cookies and no localStorage: the page is static and has no settings.
  *  - Fonts are self-hosted by next/font at build time; the browser never
  *    contacts Google.
- *  - The 3D scene is generated in the browser; drei's <Environment> is fed
- *    local Lightformers, so no HDRI is fetched from a CDN.
  *  - The beta request is a mailto link (lib/links.ts): nothing is submitted
  *    from the page.
  *
@@ -21,7 +18,7 @@ import { BETA_EMAIL } from "@/lib/links";
  * CDN — this page changes with it, and a consent banner may become necessary.
  */
 
-const UPDATED = { de: "Oktober 2026", en: "October 2026" };
+const UPDATED = { de: "Dezember 2026", en: "December 2026" };
 
 export function Privacy({ lang }: { lang: "de" | "en" }) {
   const de = lang === "de";
@@ -97,21 +94,16 @@ export function Privacy({ lang }: { lang: "de" | "en" }) {
       <LegalSection heading={de ? "4. Cookies und lokale Speicherung" : "4. Cookies and local storage"}>
         <p>
           {de
-            ? "Diese Seite setzt keine Cookies. Wählen Sie selbst ein helles oder dunkles Design oder eine Akzentfarbe, speichert Ihr Browser diese Wahl im lokalen Speicher (localStorage, Schlüssel „agxp-theme“ und „agxp-accent“), damit die Seite beim nächsten Besuch gleich aussieht. Diese Einträge verlassen Ihr Gerät nicht und werden nicht an uns übertragen."
-            : "This page sets no cookies. If you choose a light or dark theme or an accent colour yourself, your browser keeps that choice in local storage (localStorage, keys “agxp-theme” and “agxp-accent”) so the page looks the same on your next visit. These entries never leave your device and are not sent to us."}
-        </p>
-        <p>
-          {de
-            ? "Die Speicherung ist unbedingt erforderlich, um die von Ihnen ausdrücklich gewünschte Einstellung bereitzustellen (§ 25 Abs. 2 Nr. 2 TDDDG); eine Einwilligung ist dafür nicht nötig, und deshalb zeigt die Seite auch kein Cookie-Banner. Sie können die Einträge jederzeit über die Einstellungen Ihres Browsers löschen."
-            : "This storage is strictly necessary to provide the setting you explicitly asked for (§ 25(2) no. 2 TDDDG, the German implementation of the ePrivacy Directive); no consent is required for it, which is why the page shows no cookie banner. You can delete the entries at any time in your browser settings."}
+            ? "Diese Seite setzt keine Cookies und speichert nichts im lokalen Speicher Ihres Browsers. Sie verwendet keine Analyse- oder Tracking-Werkzeuge. Deshalb zeigt sie auch kein Cookie-Banner."
+            : "This page sets no cookies and stores nothing in your browser's local storage. It uses no analytics or tracking tools. That is why it shows no cookie banner."}
         </p>
       </LegalSection>
 
       <LegalSection heading={de ? "5. Schriftarten und Inhalte Dritter" : "5. Fonts and third-party content"}>
         <p>
           {de
-            ? "Die verwendeten Schriftarten liegen auf unserem eigenen Server; beim Aufruf wird keine Verbindung zu Google oder einem anderen Schriftenanbieter hergestellt. Die 3D-Grafik wird vollständig in Ihrem Browser erzeugt. Es werden keine Analyse-Dienste, Werbenetzwerke, Social-Media-Plugins, Karten oder Videos Dritter eingebunden."
-            : "The fonts are served from our own server; no connection to Google or any other font provider is made. The 3D graphics are generated entirely in your browser. No analytics services, ad networks, social media plugins, maps or third-party videos are embedded."}
+            ? "Die verwendeten Schriftarten liegen auf unserem eigenen Server; beim Aufruf wird keine Verbindung zu Google oder einem anderen Schriftenanbieter hergestellt. Es werden keine Analyse-Dienste, Werbenetzwerke, Social-Media-Plugins, Karten oder Videos Dritter eingebunden."
+            : "The fonts are served from our own server; no connection to Google or any other font provider is made. No analytics services, ad networks, social media plugins, maps or third-party videos are embedded."}
         </p>
       </LegalSection>
 

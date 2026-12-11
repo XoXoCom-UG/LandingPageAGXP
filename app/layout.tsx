@@ -1,19 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import "./peeks.css";
-import "./site.css";
-import { ThemeProvider, themeBootScript } from "@/lib/theme";
-import { ScrollRuntime } from "@/components/ui/scroll-runtime";
 
-const display = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-space",
-  display: "swap",
-});
-
-const body = Inter({
+const sans = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
@@ -28,9 +17,9 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://agentixprojects.com"),
-  title: "AgentiX Projects — Train your AI Project-Agents",
+  title: "AgentiX Projects — AI Consultant and AI Coach for your transformation project",
   description:
-    "AgXP pairs an AI Consultant with an AI Coach on the same transformation project. They run the interview, you answer, and the documents build themselves.",
+    "Describe your challenge. An AI Consultant and an AI Coach interview you station by station and turn your answers into a transformation concept and a change plan.",
   applicationName: "AgentiX Projects",
   keywords: [
     "AgentiX Projects",
@@ -41,16 +30,16 @@ export const metadata: Metadata = {
     "change plan",
   ],
   openGraph: {
-    title: "AgentiX Projects — Train your AI Project-Agents",
+    title: "AgentiX Projects",
     description:
-      "An AI Consultant and an AI Coach, working your transformation through with you. Currently in closed beta.",
+      "An AI Consultant and an AI Coach, working your transformation project through with you. Currently in closed beta.",
     type: "website",
     siteName: "AgentiX Projects",
   },
   twitter: {
     card: "summary_large_image",
-    title: "AgentiX Projects — Train your AI Project-Agents",
-    description: "An AI Consultant and an AI Coach, working your transformation through with you.",
+    title: "AgentiX Projects",
+    description: "An AI Consultant and an AI Coach, working your transformation project through with you.",
   },
   icons: {
     icon: [{ url: "/mark.svg", type: "image/svg+xml" }],
@@ -60,26 +49,14 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAFAF9" },
-    { media: "(prefers-color-scheme: dark)", color: "#121316" },
-  ],
+  themeColor: "#0A0A0B",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
-      <head>
-        {/* Applies the stored theme and accent before first paint. */}
-        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
-      </head>
-      <body>
-        <ThemeProvider>
-          <ScrollRuntime />
-          {children}
-          <div className="grain" aria-hidden="true" />
-        </ThemeProvider>
-      </body>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

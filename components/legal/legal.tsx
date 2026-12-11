@@ -3,7 +3,7 @@ import { COMPANY, missingCompanyFields, type Company } from "@/lib/company";
 
 /**
  * Shared frame for Impressum and Datenschutz, and their English translations.
- * Plain document pages: no WebGL stage, no reveal animation, nothing that
+ * Plain document pages: no scripts they depend on, nothing that
  * could leave legal text invisible if a script fails.
  */
 export function LegalShell({

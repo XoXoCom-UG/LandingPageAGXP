@@ -12,46 +12,30 @@ npm run build
 npm run start
 ```
 
-## What is shared with the product, on purpose
-
-| Here | Comes from |
-| --- | --- |
-| `lib/accent.ts` | `agxp-frontend/lib/accent.ts` — the same six accents, same hex values |
-| dark `#1C1D1F` / light `#FAFAF9` tokens | `agxp-frontend/app/globals.css` |
-| the mascots in `components/ui/mascot.tsx` | `agxp-frontend/components/layout/agent-mascot.tsx` — same SVG geometry, same three levels |
-| the sneak peeks in `components/ui/peeks.tsx` | the visual block spec in `agxp-frontend/lib/deliverables.ts` |
-| the five profiles in `components/sections/roster.tsx` | the seeded `agents` rows in `agxp-frontend/supabase/seed.sql` |
-| the plain-language method lines ("What is missing") | `agxp-frontend/lib/method-labels.ts` — never the database's jargon |
-
-If the accents or the mascot change in the product, change them here too — these
-are copies, not imports.
-
 ## How the page is built
 
-- **One fixed WebGL canvas** (`components/three/stage.tsx`) behind the whole
-  document. The camera never moves; each scene is parked in a *slot* and rides
-  its DOM section through the frame. Section positions are registered with a
-  module-level store (`lib/scroll.ts`) that Lenis writes to once per frame, so
-  the 3D and the text can never drift apart and nothing re-renders React at
-  60fps.
-- **Everything is drawn from `--primary` / `--primary-soft`.** The accent picker
-  writes those two custom properties on `<html>`, and the page, the glass and
-  the scene all re-colour together.
-- **Dark and light are both first-class.** Additive blending adds nothing on a
-  white page, so the glows and dust switch to normal blending and the line work
-  switches to the deep tone in light mode.
-- **It degrades.** `prefers-reduced-motion` stops the animation; a coarse
-  pointer or a small screen drops the post-processing, the beams and most of the
-  particles, and steps the whole 3D world back; and without JS the page renders
-  fully visible rather than stuck at `opacity: 0`.
+A single static page, after the Agentix board (6.12.): dark ground, hairline
+grid, bracketed mono labels, white primary button, three tag colours. It leads
+with features and keeps images and motion to a minimum, so it reads as sober to
+a conservative German SME and still catches the eye.
+
+- **No animation, no WebGL, no client JavaScript of its own.** Every component
+  in `components/site/` is a server component; the page is prerendered.
+- **One eye-catcher**, and it is static: the blue–violet–amber spectrum behind
+  the hero panel (`.spectrum` in `app/globals.css`), drawn once in CSS.
+- **Sections:** hero with a product panel → Features (`/features`) → Our Method
+  (`/method`) → Your Data (`/data`) → Access (`/beta`).
+- **Content is copied from the product:** the five profiles match the seeded
+  `agents` rows in `agxp-frontend/supabase/seed.sql`; the stations and the six
+  document block types match `agxp-frontend/lib/deliverables.ts`. If those
+  change, change `components/site/features.tsx` and the counts in
+  `components/site/access.tsx`.
 
 ## Legal (Germany / EU)
 
 The page is built to need no consent banner: no cookies, no analytics, no
-third-party requests (fonts are self-hosted by `next/font`, the 3D scene is
-generated in the browser). The only storage is `agxp-theme` / `agxp-accent` in
-`localStorage`, written when a visitor picks a theme — strictly necessary under
-§ 25 Abs. 2 Nr. 2 TDDDG. **Adding analytics, an embed or a CDN font changes
+third-party requests (fonts are self-hosted by `next/font`), and nothing in
+`localStorage`. **Adding analytics, an embed or a CDN font changes
 that** — update `components/legal/privacy.tsx` and add real opt-in consent.
 
 - `/impressum` and `/datenschutz` (German, binding) and `/imprint`, `/privacy`
@@ -71,9 +55,9 @@ that** — update `components/legal/privacy.tsx` and add real opt-in consent.
    `https://agentixprojects.com`. Correct it if the domain differs.
 3. **Open Graph image.** There is none yet; social previews will fall back to
    text only.
-4. **Check the roster is current.** `components/sections/roster.tsx` lists the
+4. **Check the profiles are current.** `components/site/features.tsx` lists the
    five agents seeded in `supabase/seed.sql`. Add any missing profiles there
-   and update the "5 agent profiles" figure in `components/sections/beta.tsx`.
+   and update the counts in `components/site/access.tsx`.
 5. **Claims are advertising.** The hero used to promise a "100% private
    service — no user data is visible", which was not literally true (§ 5 UWG).
    Keep every promise on the page something the product actually does.
@@ -81,7 +65,7 @@ that** — update `components/legal/privacy.tsx` and add real opt-in consent.
 ## Access during the closed beta
 
 There is no login on the landing page for now. Every door — the nav button,
-the hero, the closing section, the footer — is a `mailto:` link that asks for a
+the hero, the Access section, the footer — is a `mailto:` link that asks for a
 beta key (`lib/links.ts`). Nothing is submitted from the page, so it has no
 form data to protect. When login opens, bring back links to the app's
 `/login` and add its Google sign-in to the privacy policy.
@@ -99,6 +83,7 @@ variables:
 
 It is table-based with inline styles on purpose: that is what Gmail and
 Outlook actually render. Its images (mark, both mascots, the hero "core") are
-PNG/JPG, because neither client shows SVG or WebGL. They live in
+PNG/JPG, because neither client shows SVG. They were rendered from the
+previous version of the landing page and still match the app; they live in
 `public/email/`, are served from this site's domain, and are regenerated with
 `python scripts/email-assets.py`.

@@ -1,5 +1,3 @@
-"use client";
-
 /**
  * The AgxP mark.
  *
@@ -11,7 +9,7 @@
  * Drawn from `currentColor` and the accent variables, so it re-colours with the
  * rest of the page and works at 20px in the nav and at 200px in the hero.
  */
-export function Mark({ size = 40, animated = true }: { size?: number; animated?: boolean }) {
+export function Mark({ size = 40, animated = false }: { size?: number; animated?: boolean }) {
   return (
     <svg
       className={`mark${animated ? " mark-animated" : ""}`}

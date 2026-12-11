@@ -1,39 +1,27 @@
-import { StageMount } from "@/components/three/stage-mount";
-import { FpsMeter } from "@/components/ui/fps-meter";
-import { Nav } from "@/components/ui/nav";
-import { Footer } from "@/components/ui/footer";
-import { Hero } from "@/components/sections/hero";
-import { Pair } from "@/components/sections/pair";
-import { Roster } from "@/components/sections/roster";
-import { Interview } from "@/components/sections/interview";
-import { Output } from "@/components/sections/output";
-import { Memory } from "@/components/sections/memory";
-import { Accents } from "@/components/sections/accents";
-import { Beta } from "@/components/sections/beta";
+import { Nav } from "@/components/site/nav";
+import { Hero } from "@/components/site/hero";
+import { Features } from "@/components/site/features";
+import { Method } from "@/components/site/method";
+import { Data } from "@/components/site/data";
+import { Access } from "@/components/site/access";
+import { Footer } from "@/components/site/footer";
 
 /**
- * The page is one continuous fall past seven objects. The WebGL stage is fixed
- * behind all of it; each section owns one scene and pulls it through the frame
- * as it scrolls.
+ * One static page, read top to bottom: what it is, what it does, how it works,
+ * what happens to your data, how to get in. No WebGL, no scroll effects, no
+ * entrance animations — the product panels carry the page.
  */
 export default function Page() {
   return (
     <>
-      <StageMount />
-      <FpsMeter />
       <Nav />
-
-      <main className="page" id="top">
+      <main id="top">
         <Hero />
-        <Pair />
-        <Roster />
-        <Memory />
-        <Interview />
-        <Output />
-        <Accents />
-        <Beta />
+        <Features />
+        <Method />
+        <Data />
+        <Access />
       </main>
-
       <Footer />
     </>
   );
