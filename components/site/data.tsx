@@ -1,35 +1,22 @@
-import { Panel, Section } from "@/components/site/ui";
+import { Section } from "@/components/site/ui";
+import { IconCompass, IconFlag, IconLock, IconShield } from "@/components/site/icons";
 
 /**
- * The data section says only what is true today. Anything stronger — hosting
- * region, retention periods, certifications — belongs here once it is
- * contractually in place, not before: in Germany an overstated privacy claim is
- * misleading advertising (§ 5 UWG).
+ * Only what is true today. Anything stronger — hosting region, retention
+ * periods, certifications — belongs here once it is contractually in place:
+ * in Germany an overstated privacy claim is misleading advertising (§ 5 UWG).
  */
 const PILLARS = [
-  {
-    label: "No ad tracking",
-    text: "Your project data is used to run your project. Nothing is passed to advertisers.",
-  },
-  {
-    label: "Your projects, your account",
-    text: "Each project and its document belong to your account. Other users never see them.",
-  },
-  {
-    label: "No invented facts",
-    text: "Where a method would need outside research, it is clearly marked as preliminary instead of filled with made-up facts.",
-  },
-  {
-    label: "Your decisions",
-    text: "AgentiX plans and writes. The call on budget, tools and people stays with you.",
-  },
+  { icon: <IconShield />, title: "No ad tracking", line: "Nothing is passed to advertisers." },
+  { icon: <IconLock />, title: "Private to your account", line: "Other users never see your projects." },
+  { icon: <IconFlag />, title: "No invented facts", line: "Unresearched parts are marked preliminary." },
+  { icon: <IconCompass />, title: "Your decisions", line: "AgentiX plans. You decide." },
 ];
 
 const PAGE_FACTS = [
-  { k: "Cookies", v: "none" },
-  { k: "Analytics", v: "none" },
-  { k: "Fonts", v: "self-hosted" },
-  { k: "Forms", v: "none — email only" },
+  { k: "Cookies", v: "0" },
+  { k: "Trackers", v: "0" },
+  { k: "Forms", v: "0" },
 ];
 
 export function Data() {
@@ -45,33 +32,25 @@ export function Data() {
           Your data.
         </>
       }
-      lede="Built for companies that think twice before they type a business problem into an AI."
     >
-      <div className="split">
-        <Panel label="Principles">
-          <div className="pillars">
-            {PILLARS.map(p => (
-              <div key={p.label} className="pillar">
-                <p className="pillar-label">{p.label}</p>
-                <p>{p.text}</p>
-              </div>
-            ))}
-          </div>
-        </Panel>
+      <ul className="pillars">
+        {PILLARS.map(p => (
+          <li key={p.title} className="pillar">
+            <span className="pillar-icon">{p.icon}</span>
+            <h3>{p.title}</h3>
+            <p>{p.line}</p>
+          </li>
+        ))}
+      </ul>
 
-        <Panel label="This website">
-          <dl className="facts">
-            {PAGE_FACTS.map(f => (
-              <div key={f.k}>
-                <dt>{f.k}</dt>
-                <dd>{f.v}</dd>
-              </div>
-            ))}
-          </dl>
-          <a href="/datenschutz" className="btn btn-ghost btn-sm btn-block">
-            Read the privacy policy
-          </a>
-        </Panel>
+      <div className="page-facts">
+        <span className="page-facts-label">This website</span>
+        {PAGE_FACTS.map(f => (
+          <span key={f.k} className="page-fact">
+            <b>{f.v}</b> {f.k}
+          </span>
+        ))}
+        <a href="/datenschutz" className="page-facts-link">Privacy policy</a>
       </div>
     </Section>
   );

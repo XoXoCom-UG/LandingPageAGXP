@@ -1,7 +1,6 @@
 /**
  * The few building blocks every section uses: a section frame with its
- * "Name /path" kicker, a bordered panel with a plain title, and the
- * small coloured status tags. Kept deliberately plain — all the character
+ * "Name /path" kicker, and the small coloured status tags. Kept deliberately plain — all the character
  * comes from the grid, the type and the three tag colours.
  */
 
@@ -33,26 +32,6 @@ export function Section({
         {children}
       </div>
     </section>
-  );
-}
-
-export function Panel({
-  label,
-  note,
-  className = "",
-  children,
-}: {
-  label: string;
-  note?: string;
-  className?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className={`panel ${className}`.trim()}>
-      <h3 className="panel-label">{label}</h3>
-      {note && <p className="panel-note">{note}</p>}
-      {children}
-    </div>
   );
 }
 

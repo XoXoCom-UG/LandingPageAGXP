@@ -34,8 +34,7 @@ export function Hero() {
         </h1>
 
         <p className="hero-sub">
-          Type your challenge in your own words. AgentiX chooses the right consultant, picks the
-          methods your project needs and writes the whole document for you — from your first prompt.
+          Type your challenge. AgentiX picks the consultant and the methods — and writes the document.
         </p>
 
         <div className="hero-cta">

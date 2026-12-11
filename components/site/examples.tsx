@@ -1,42 +1,39 @@
 import { Section, Tag } from "@/components/site/ui";
+import { IconArrow } from "@/components/site/icons";
 
 /**
- * The app's own sample prompts (agxp-frontend lib/success-examples.ts), with the
- * consultant each one leads to and its first methods from the catalog.
- * Illustrative, not customer stories — the section says so.
+ * The app's own sample prompts (agxp-frontend lib/success-examples.ts), as
+ * prompt → consultant → result. Illustrative, not customer stories — the
+ * section says so.
  */
 const EXAMPLES = [
   {
-    title: "An AI assistant for the sales team",
-    prompt:
-      "I lead a sales team of 15 people. Today we write every offer by hand. We want an AI tool that writes them, so each sale costs less. A pilot should run by March.",
+    title: "AI for the sales team",
+    prompt: "15 salespeople write every offer by hand. We want an AI tool that writes them.",
     consultant: "Digital Transformation Manager",
-    methods: ["Capability Maturity", "Use-Case Prioritization", "Roadmap"],
-    result: "A pilot with three salespeople in six weeks, then the whole team.",
+    methods: ["Use-Case Prioritization", "Roadmap"],
+    result: "Pilot with 3 salespeople in 6 weeks",
   },
   {
     title: "Less bread thrown away",
-    prompt:
-      "We run 12 bakeries with 80 employees, and today we throw away too much bread. We want AI to predict how much each shop should bake every day, live within three months.",
+    prompt: "12 bakeries throw away too much bread. AI should predict how much to bake.",
     consultant: "Data Scientist",
-    methods: ["Problem Framing", "Data Readiness", "Model Options"],
-    result: "A forecast per shop, tested in two shops before all twelve.",
+    methods: ["Data Readiness", "Model Options"],
+    result: "Forecast per shop, tested in 2 first",
   },
   {
     title: "A first app, built lean",
-    prompt:
-      "We are two founders without a developer. Today tradespeople get booked by phone. We want an app for it with a budget of 30,000 euros, and the first version live in three months.",
+    prompt: "Two founders, no developer, 30,000 euros. Tradespeople booked by app, live in 3 months.",
     consultant: "Startup CTO",
-    methods: ["Lean Canvas", "MVP Core Loop", "Lean Tech Stack"],
-    result: "One core loop built first, everything else after the first real users.",
+    methods: ["MVP Core Loop", "Lean Tech Stack"],
+    result: "One core loop first, the rest later",
   },
   {
     title: "A CRM instead of Excel",
-    prompt:
-      "Our company of 40 people still keeps its customers in Excel lists. We want to replace them with a CRM by the end of the year. Sales, service and finance each need something different from it.",
+    prompt: "40 people keep customers in Excel. Sales, service and finance each need a CRM.",
     consultant: "Business Analyst",
-    methods: ["As-Is / To-Be", "Gap Analysis + Action Plan", "Requirements (User Stories + MoSCoW)"],
-    result: "Requirements ranked Must, Should and Could, agreed with every team.",
+    methods: ["As-Is / To-Be", "MoSCoW"],
+    result: "Must / Should / Could, agreed by all",
   },
 ];
 
@@ -47,33 +44,26 @@ export function Examples() {
       kicker="Examples"
       path="/examples"
       title="What a first prompt leads to."
-      lede="Four sample prompts from the app. Each one is a few sentences — the consultant and the methods follow from it."
     >
       <div className="examples">
         {EXAMPLES.map(e => (
           <article key={e.title} className="example">
             <h3>{e.title}</h3>
-            <blockquote>&bdquo;{e.prompt}&ldquo;</blockquote>
-            <dl className="example-meta">
-              <div>
-                <dt>Consultant</dt>
-                <dd>
-                  <Tag tone="blue">{e.consultant}</Tag>
-                </dd>
-              </div>
-              <div>
-                <dt>First methods</dt>
-                <dd>{e.methods.join(" · ")}</dd>
-              </div>
-            </dl>
+            <p className="msg msg-user example-prompt">{e.prompt}</p>
+            <div className="example-plan">
+              <Tag tone="blue">{e.consultant}</Tag>
+              {e.methods.map(m => (
+                <span key={m} className="chip">{m}</span>
+              ))}
+            </div>
             <p className="example-result">
-              <span>Where it lands</span>
+              <IconArrow size={16} />
               {e.result}
             </p>
           </article>
         ))}
       </div>
-      <p className="stage-caption">Illustrative examples, not customer stories.</p>
+      <p className="stage-caption">Shortened sample prompts from the app. Illustrative, not customer stories.</p>
     </Section>
   );
 }

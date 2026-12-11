@@ -1,62 +1,27 @@
-import { Panel, Section, Tag } from "@/components/site/ui";
+import { Section, Tag } from "@/components/site/ui";
+import { IconGlobe, IconLayers, IconPhone, IconUser } from "@/components/site/icons";
 
 /**
- * Features, as the app works since the Start workflow refactor (agxp-frontend,
- * 2026-12-10/11): there are no consultant types to choose any more — the app
- * reads the prompt, picks an expertise profile and the methods (from the 86 in
- * lib/method-registry.ts) and drafts the "Consulting Methods" document. Every
- * item here exists in the app today; if the catalog changes, change this file.
+ * Features, shown rather than described: one picture of the workspace as the
+ * app lays it out since the Start workflow refactor (agxp-frontend,
+ * 2026-12-10/11) — the chat with the consultant on the left, the Consulting
+ * Methods document on the right, each method with its coverage, Refine and
+ * Write again, open points on a grey row, and the Assistant explaining a
+ * selected term. The numbers in the document are an illustrative example
+ * (the app's bakery sample prompt), not data from a customer.
  */
-const PROFILES = [
-  { name: "Strategy Consultant", focus: "Strategy & AI transformation" },
-  { name: "Business Analyst", focus: "Requirements & processes" },
-  { name: "Digital Transformation Manager", focus: "Roadmap & adoption" },
-  { name: "Data Scientist", focus: "Data & machine learning" },
-  { name: "Product Manager", focus: "Product & users" },
-  { name: "Solution Architect", focus: "Systems & integration" },
-  { name: "Enterprise Architect", focus: "Enterprise IT & governance" },
-  { name: "Startup CTO", focus: "Startup tech & shipping" },
-  { name: "Change Manager", focus: "Change & adoption" },
+const STATS = [
+  { icon: <IconLayers size={18} />, big: "86", small: "consulting methods" },
+  { icon: <IconUser size={18} />, big: "9", small: "expertise profiles" },
+  { icon: <IconGlobe size={18} />, big: "DE · EN", small: "in both languages" },
+  { icon: <IconPhone size={18} />, big: "Web · App", small: "on iPhone and Android, too" },
 ];
 
-const METHODS = [
-  "SWOT",
-  "As-Is / To-Be",
-  "Gap Analysis + Action Plan",
-  "Build / Buy / Partner Matrix",
-  "Use-Case Prioritization",
-  "Roadmap",
-  "SMART Goals",
-  "Scenario Planning",
-  "Lean Canvas",
-  "Data Readiness",
-];
-
-const LIST = [
-  {
-    title: "One prompt is enough",
-    text: "Write your problem the way you would explain it to a colleague. No forms, no settings, no choosing.",
-  },
-  {
-    title: "The plan is chosen for you",
-    text: "AgentiX reads your project, picks the consultant and the methods that fit it, and leaves out the rest.",
-  },
-  {
-    title: "The document writes itself",
-    text: "Every method is drafted from your first prompt. You see what each one already covers and what is still missing.",
-  },
-  {
-    title: "Refine what matters",
-    text: "Answer your consultant’s questions, or refine or rewrite a single method. The document follows your answers.",
-  },
-  {
-    title: "An Assistant beside you",
-    text: "Select any term and ask the Assistant to explain it. No consulting vocabulary needed.",
-  },
-  {
-    title: "German and English, desktop and phone",
-    text: "The app speaks both languages and installs on iPhone and Android from the home screen.",
-  },
+const LEGEND = [
+  "Your consultant asks, you answer",
+  "Every method written for you",
+  "Coverage per method, at a glance",
+  "Select any term, the Assistant explains it",
 ];
 
 export function Features() {
@@ -66,82 +31,121 @@ export function Features() {
       kicker="Features"
       path="/features"
       title="It does the work for you."
-      lede="You bring the problem. AgentiX brings the consultant, the plan and the document — and keeps them up to date as you answer."
+      lede="You bring the problem. AgentiX brings the consultant, the plan and the document."
     >
-      <div className="grid-3">
-        <Panel label="Prompt Pad" note="Where every project starts.">
-          <div className="pad">
-            <p className="pad-field">Type here to get an initial AgentiX consultation…</p>
-            <div className="pad-bar">
-              <span>Not sure what to write?</span>
-              <span className="pad-run">Run</span>
+      <div className="window" role="img" aria-label="The AgentiX workspace: chat with the consultant on the left, the Consulting Methods document on the right">
+        <div className="window-bar" aria-hidden="true">
+          <span className="window-dots"><i /><i /><i /></span>
+          <span className="window-title">AgentiX · Less bread thrown away</span>
+        </div>
+
+        <div className="ws" aria-hidden="true">
+          {/* chat */}
+          <div className="ws-chat">
+            <div className="ws-tabs">
+              <span className="is-on">Consultant</span>
+              <span>Assistant</span>
+              <span>Methods</span>
+              <Pin n={1} />
+            </div>
+            <div className="msgs">
+              <p className="msg msg-agent">
+                Twelve shops, too much bread left over. How many loaves does one shop throw away on a
+                normal day?
+              </p>
+              <p className="msg msg-user">About 40 per shop. More on Mondays.</p>
+              <p className="msg msg-agent">
+                Got it — Problem Framing is updated. Do you record daily sales per shop?
+              </p>
+            </div>
+            <div className="ws-input">Answer your consultant…</div>
+          </div>
+
+          {/* document */}
+          <div className="ws-doc">
+            <div className="doc-head">
+              <span>Consulting Methods</span>
+              <Pin n={2} />
+            </div>
+
+            <div className="doc-block">
+              <div className="doc-title">
+                <b>Problem Framing</b>
+                <span className="cov">
+                  <span className="cov-bar"><span style={{ width: "80%" }} /></span>80%
+                </span>
+                <Pin n={3} />
+                <span className="doc-actions"><span>Refine</span><span>Write again</span></span>
+              </div>
+              <div className="kpis">
+                <div><b>12</b><span>shops</span></div>
+                <div><b>≈ 480</b><span>loaves thrown away / day</span></div>
+                <div><b>3 mo.</b><span>to go live</span></div>
+              </div>
+            </div>
+
+            <div className="doc-block">
+              <div className="doc-title">
+                <b>Data Readiness</b>
+                <span className="cov">
+                  <span className="cov-bar"><span style={{ width: "55%" }} /></span>55%
+                </span>
+                <span className="doc-actions"><span>Refine</span><span>Write again</span></span>
+              </div>
+              <div className="bars">
+                <div><span>Sales per shop</span><i style={{ width: "82%" }} /></div>
+                <div><span>Weather</span><i style={{ width: "45%" }} /></div>
+                <div><span>Local events</span><i style={{ width: "28%" }} /></div>
+              </div>
+              <p className="open-row">Open: since when daily sales are recorded</p>
+            </div>
+
+            <div className="doc-block">
+              <div className="doc-title">
+                <b>Model Options</b>
+                <span className="cov">
+                  <span className="cov-bar"><span style={{ width: "70%" }} /></span>70%
+                </span>
+                <span className="doc-actions"><span>Refine</span><span>Write again</span></span>
+              </div>
+              <div className="options">
+                <div><span>Moving average</span><Tag tone="plain">simple</Tag></div>
+                <div className="has-pop">
+                  <span><mark>Gradient boosting</mark></span><Tag tone="green">best fit</Tag>
+                  <span className="pop">
+                    <Pin n={4} />
+                    <b>Explain</b>
+                    <span>Ask Assistant</span>
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
-          <ul className="blocks">
-            <li>
-              <b>Prompt Library</b>
-              <Tag tone="plain">Lists to fill in</Tag>
-            </li>
-            <li>
-              <b>Quick questions</b>
-              <Tag tone="plain">A few clicks</Tag>
-            </li>
-            <li>
-              <b>Sample prompts</b>
-              <Tag tone="plain">Use and edit</Tag>
-            </li>
-          </ul>
-        </Panel>
-
-        <Panel label="Your consultant" note="One expertise profile, chosen to fit your project.">
-          <table className="table">
-            <tbody>
-              {PROFILES.map(p => (
-                <tr key={p.name}>
-                  <td>
-                    <b>{p.name}</b>
-                    <span>{p.focus}</span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="panel-foot">Plus simpler profiles for first ideas, in plain words.</p>
-        </Panel>
-
-        <Panel label="Consulting methods" note="86 proven methods. Your project gets the ones it needs.">
-          <ul className="chips">
-            {METHODS.map(m => (
-              <li key={m}>{m}</li>
-            ))}
-            <li className="chip-more">+ 76 more</li>
-          </ul>
-          <ul className="blocks">
-            <li>
-              <b>Coverage per method</b>
-              <Tag tone="green">%</Tag>
-            </li>
-            <li>
-              <b>Refine</b>
-              <Tag tone="blue">one method</Tag>
-            </li>
-            <li>
-              <b>Write again</b>
-              <Tag tone="violet">from scratch</Tag>
-            </li>
-          </ul>
-        </Panel>
+        </div>
       </div>
 
-      <ul className="feature-list">
-        {LIST.map((f, i) => (
-          <li key={f.title}>
-            <span className="feature-index">{String(i + 1).padStart(2, "0")}</span>
-            <h3>{f.title}</h3>
-            <p>{f.text}</p>
+      <ol className="legend">
+        {LEGEND.map((l, i) => (
+          <li key={l}>
+            <Pin n={i + 1} />
+            {l}
+          </li>
+        ))}
+      </ol>
+
+      <ul className="stats">
+        {STATS.map(s => (
+          <li key={s.small}>
+            <span className="stat-icon">{s.icon}</span>
+            <b>{s.big}</b>
+            <span>{s.small}</span>
           </li>
         ))}
       </ul>
     </Section>
   );
+}
+
+function Pin({ n }: { n: number }) {
+  return <span className="pin">{n}</span>;
 }
