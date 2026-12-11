@@ -24,7 +24,7 @@ export function Access() {
       lede="One key opens one workspace, with both agents in it. Write to us and we’ll add you to the next round."
     >
       <div className="split">
-        <Panel label="WHAT_A_KEY_OPENS">
+        <Panel label="What a key opens">
           <dl className="facts">
             {INCLUDED.map(f => (
               <div key={f.k}>
@@ -35,7 +35,7 @@ export function Access() {
           </dl>
         </Panel>
 
-        <Panel label="REQUEST_A_KEY" className="panel-cta">
+        <Panel label="Request a key" className="panel-cta">
           <p className="cta-text">
             Tell us your company and what you’d like to use AgentiX for. That is all we need.
           </p>
@@ -46,7 +46,9 @@ export function Access() {
             Opens your email app, addressed to <a href={BETA_REQUEST}>{BETA_EMAIL}</a>. We use what you
             send only to answer you — see our <a href="/datenschutz">privacy policy</a>.
           </p>
-          <p className="cta-status">[STATUS: CLOSED_BETA]</p>
+          <p className="cta-status">
+            <span className="dot" /> Closed beta — keys handed out in batches
+          </p>
         </Panel>
       </div>
     </Section>

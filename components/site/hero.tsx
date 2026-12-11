@@ -54,12 +54,20 @@ export function Hero() {
                 &bdquo;How do we bring generative AI into our B2B sales process without putting our core
                 IT at risk?&ldquo;
               </blockquote>
-              <p className="flow-row">
-                <span>[TYPE: NATURAL_LANGUAGE]</span>
-              </p>
-              <p className="flow-row">
-                <span>[PROFILE: AI_STRATEGY_CONSULTANT]</span>
-              </p>
+              <dl className="flow-meta-list">
+                <div>
+                  <dt>Input</dt>
+                  <dd>Your own words</dd>
+                </div>
+                <div>
+                  <dt>Consultant</dt>
+                  <dd>AI Strategy Consultant</dd>
+                </div>
+                <div>
+                  <dt>Coach</dt>
+                  <dd>Change Management Coach</dd>
+                </div>
+              </dl>
             </div>
 
             <div className="flow-col">
@@ -92,13 +100,13 @@ export function Hero() {
               </div>
               <ul className="flow-docs">
                 <li>
-                  <span>[DOC]</span> Goals &amp; KPIs <Tag tone="green">ready</Tag>
+                  <DocIcon /> Goals &amp; KPIs <Tag tone="green">ready</Tag>
                 </li>
                 <li>
-                  <span>[DOC]</span> Roadmap with owners <Tag tone="amber">drafting</Tag>
+                  <DocIcon /> Roadmap with owners <Tag tone="amber">drafting</Tag>
                 </li>
                 <li>
-                  <span>[DOC]</span> Risks &amp; stakeholders <Tag tone="amber">drafting</Tag>
+                  <DocIcon /> Risks &amp; stakeholders <Tag tone="amber">drafting</Tag>
                 </li>
               </ul>
             </div>
@@ -107,5 +115,14 @@ export function Hero() {
         </div>
       </div>
     </section>
+  );
+}
+
+function DocIcon() {
+  return (
+    <svg className="doc-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M4 1.75h5.5L12.25 4.5v9.75H4z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+      <path d="M9.25 1.75V4.75h3M6 8h4.5M6 10.75h4.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
   );
 }

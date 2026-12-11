@@ -4,22 +4,22 @@ const STEPS = [
   {
     title: "Context intake",
     text: "You describe the challenge in your own words — the process, the people, what is not working.",
-    out: "PROJECT_CONTEXT",
+    out: "Project context",
   },
   {
     title: "Profile choice",
     text: "You choose who sits in the Consultant and the Coach seat. The profile sets the lens, not the process.",
-    out: "AGENT_PAIR",
+    out: "Your agent pair",
   },
   {
     title: "Structured interview",
     text: "Station by station, one question at a time, with follow-ups until there is a number or an example.",
-    out: "STRUCTURED_ANSWERS",
+    out: "Structured answers",
   },
   {
     title: "Document generation",
     text: "Goals, KPIs, named tools, a roadmap with owners and dates — the concept and the change plan, built from your answers.",
-    out: "CONCEPT + CHANGE_PLAN",
+    out: "Concept + change plan",
   },
 ];
 
@@ -38,7 +38,9 @@ export function Method() {
             <span className="step-num">{String(i + 1).padStart(2, "0")} /</span>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
-            <span className="step-out">[OUTPUT: {s.out}]</span>
+            <span className="step-out">
+              <span>Result</span> {s.out}
+            </span>
           </li>
         ))}
       </ol>

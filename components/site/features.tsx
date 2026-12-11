@@ -17,12 +17,12 @@ const CONSULTANT_STATIONS = ["Current process", "People & systems", "Pain points
 const COACH_STATIONS = ["Affected roles", "Mood & resistance", "Champions", "Skills & training", "Rollout"];
 
 const BLOCKS = [
-  { name: "KPI overview", tag: "agxp-kpi" },
-  { name: "Today vs target", tag: "agxp-gap" },
-  { name: "Roadmap", tag: "agxp-roadmap" },
-  { name: "Process flow", tag: "agxp-flow" },
-  { name: "Risks", tag: "agxp-risks" },
-  { name: "Stakeholders", tag: "agxp-stakeholders" },
+  { name: "KPI overview", tag: "Tiles" },
+  { name: "Today vs target", tag: "Bars" },
+  { name: "Roadmap", tag: "Timeline" },
+  { name: "Process flow", tag: "Diagram" },
+  { name: "Risks", tag: "Matrix" },
+  { name: "Stakeholders", tag: "Map" },
 ];
 
 const LIST = [
@@ -62,7 +62,7 @@ export function Features() {
       lede="From the first description of your problem to a document you can take into a budget decision — structured in one place."
     >
       <div className="grid-3">
-        <Panel label="AGENT_PROFILES" note="Pick who sits in each seat. Same interview, different lens.">
+        <Panel label="Agent profiles" note="Pick who sits in each seat. Same interview, different lens.">
           <table className="table">
             <thead>
               <tr>
@@ -86,7 +86,7 @@ export function Features() {
           </table>
         </Panel>
 
-        <Panel label="INTERVIEW_STATIONS" note="Eight stations for the Consultant, six for the Coach.">
+        <Panel label="Interview stations" note="Eight stations for the Consultant, six for the Coach.">
           <div className="cols-2">
             <div>
               <p className="mini-head">
@@ -113,7 +113,7 @@ export function Features() {
           </div>
         </Panel>
 
-        <Panel label="DOCUMENT_OUTPUT" note="Two documents: a transformation concept and a change plan.">
+        <Panel label="Document output" note="Two documents: a transformation concept and a change plan.">
           <ul className="blocks">
             {BLOCKS.map(b => (
               <li key={b.tag}>

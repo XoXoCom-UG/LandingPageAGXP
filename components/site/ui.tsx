@@ -1,6 +1,6 @@
 /**
  * The few building blocks every section uses: a section frame with its
- * "Name /path" kicker, a bordered panel with a bracketed mono label, and the
+ * "Name /path" kicker, a bordered panel with a plain title, and the
  * small coloured status tags. Kept deliberately plain — all the character
  * comes from the grid, the type and the three tag colours.
  */
@@ -49,7 +49,7 @@ export function Panel({
 }) {
   return (
     <div className={`panel ${className}`.trim()}>
-      <p className="panel-label">[{label}]</p>
+      <h3 className="panel-label">{label}</h3>
       {note && <p className="panel-note">{note}</p>}
       {children}
     </div>

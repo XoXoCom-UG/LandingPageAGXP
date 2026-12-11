@@ -8,19 +8,19 @@ import { Panel, Section } from "@/components/site/ui";
  */
 const PILLARS = [
   {
-    label: "NO_AD_TRACKING",
+    label: "No ad tracking",
     text: "Your project data is used to run your project. Nothing is passed to advertisers.",
   },
   {
-    label: "ACCOUNT_SCOPED_MEMORY",
+    label: "Memory stays in your account",
     text: "What an agent learns stays in your account. One user’s projects never teach another user’s agent.",
   },
   {
-    label: "YOUR_DECISIONS",
+    label: "Your decisions",
     text: "The agents ask questions and structure answers. The call on budget, tools and people stays with you.",
   },
   {
-    label: "EXPORTABLE_RESULT",
+    label: "A result you keep",
     text: "The concept and the change plan are documents you keep and take into your own processes.",
   },
 ];
@@ -48,18 +48,18 @@ export function Data() {
       lede="Built for companies that think twice before they type a business problem into an AI."
     >
       <div className="split">
-        <Panel label="PRINCIPLES">
+        <Panel label="Principles">
           <div className="pillars">
             {PILLARS.map(p => (
               <div key={p.label} className="pillar">
-                <p className="pillar-label">[{p.label}]</p>
+                <p className="pillar-label">{p.label}</p>
                 <p>{p.text}</p>
               </div>
             ))}
           </div>
         </Panel>
 
-        <Panel label="THIS_PAGE">
+        <Panel label="This website">
           <dl className="facts">
             {PAGE_FACTS.map(f => (
               <div key={f.k}>
