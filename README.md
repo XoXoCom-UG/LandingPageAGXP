@@ -23,9 +23,10 @@ a conservative German SME and still catches the eye.
   in `components/site/` is a server component; the page is prerendered.
 - **One eye-catcher**, and it is static: the blue–violet–amber spectrum behind
   the hero panel (`.spectrum` in `app/globals.css`), drawn once in CSS.
-- **Sections, as on the strategy board (Agentix 6.12.):** hero → Features
+- **Sections, as on the strategy board (Agentix 6.12.):** hero → Your consultant (how AgentiX generates a consultant and picks its
+  methods) → Features
   (`/features`: consultant directory, domain flexibility, export, workspace) →
-  Our Method (`/method`) → Examples → Sovereignty (`/sovereignty`) →
+  Our Method (`/method`) → Sovereignty (`/sovereignty`) →
   Enterprise (`/enterprise`). The board's design is not copied, its sections are.
 - **Claims from the board left out on purpose:** zero data retention, EU-only
   hosting, Jira/Confluence export, a security brief PDF and an enterprise SLA.
@@ -35,9 +36,9 @@ a conservative German SME and still catches the eye.
   (agxp-frontend, 2026-12-10/11): one prompt, the app chooses the consultant
   and the methods, and drafts the "Consulting Methods" document. The profiles
   and method names come from `lib/agent-types.ts` and `lib/method-registry.ts`
-  (86 methods), the examples from `lib/success-examples.ts`, the plan limits
+  (86 methods), the plan limits
   from `lib/plans.ts`. If those change, change `components/site/features.tsx`,
-  `examples.tsx`, `hero.tsx` and `enterprise.tsx`.
+  `consultant.tsx`, `hero.tsx` and `enterprise.tsx`.
 
 ## Legal (Germany / EU)
 

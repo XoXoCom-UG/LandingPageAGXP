@@ -16,7 +16,6 @@ export function Footer() {
         <nav className="footer-links" aria-label="Footer">
           <a href="#features">Features</a>
           <a href="#method">Our Method</a>
-          <a href="#examples">Examples</a>
           <a href="#sovereignty">Sovereignty</a>
           <a href="#enterprise">Enterprise</a>
           <a href={BETA_REQUEST}>Request a beta key</a>
