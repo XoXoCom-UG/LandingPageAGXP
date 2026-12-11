@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { Reveal } from "@/components/site/reveal";
+import { revealBoot } from "@/lib/reveal-boot";
 
 const sans = Inter({
   subsets: ["latin"],
@@ -55,8 +57,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
-      <body>{children}</body>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Hides the blocks that reveal on scroll before first paint — see components/site/reveal.tsx. */}
+        <script dangerouslySetInnerHTML={{ __html: revealBoot }} />
+      </head>
+      <body>
+        <Reveal />
+        {children}
+      </body>
     </html>
   );
 }

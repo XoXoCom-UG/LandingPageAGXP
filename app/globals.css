@@ -496,6 +496,37 @@ ul, ol { list-style: none; }
 .closing-inner { position: relative; text-align: center; padding-block: clamp(88px, 14vh, 140px); }
 .closing .h1 { margin-top: 0; }
 
+/* ── Scroll reveal (components/site/reveal.tsx) ───────────────────────────── */
+:root { --ease-out: cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal :is(.hero-inner > *, .sec-head, .gen > *, .gen-trust > li, .cards-3 > *, .window, .legend > li,
+  .stats > li, .steps > li, .compare, .sov > *, .ent > *, .phases > li, .closing-inner > *) {
+  transition:
+    opacity 0.7s var(--ease-out) var(--reveal-delay, 0ms),
+    transform 0.9s var(--ease-out) var(--reveal-delay, 0ms);
+}
+.reveal :is(.hero-inner > *, .sec-head, .gen > *, .gen-trust > li, .cards-3 > *, .window, .legend > li,
+  .stats > li, .steps > li, .compare, .sov > *, .ent > *, .phases > li, .closing-inner > *):not(.is-in) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+/* the two big product pictures rise a little further and settle from a hair smaller */
+.reveal :is(.hero-stage, .window):not(.is-in) { transform: translateY(32px) scale(0.985); }
+.reveal .gen-arrow:not(.is-in) { transform: translateX(-6px); }
+
+/* bars fill once their block has landed */
+.reveal :is(.progress span, .cov-bar > span, .bars i) {
+  transition: width 1.2s var(--ease-out) calc(var(--reveal-delay, 0ms) + 350ms);
+}
+.reveal :is(.hero-stage, .window, .steps > li):not(.is-in) :is(.progress span, .cov-bar > span, .bars i) {
+  width: 0 !important;
+}
+
+/* the hero light comes up with the page */
+.reveal .spectrum { animation: spectrum-in 1.8s var(--ease-out) both; }
+.reveal .closing-glow { opacity: 0; transition: opacity 1.4s var(--ease-out) 0.2s; }
+.reveal .closing:has(.closing-inner > .is-in) .closing-glow { opacity: 1; }
+@keyframes spectrum-in { from { opacity: 0; transform: translateX(-50%) scale(0.92); } to { opacity: 1; transform: translateX(-50%) scale(1); } }
+
 /* ── Responsive ───────────────────────────────────────────────────────────── */
 @media (max-width: 960px) {
   .flow { grid-template-columns: 1fr; }
