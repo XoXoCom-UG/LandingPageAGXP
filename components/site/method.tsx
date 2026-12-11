@@ -1,36 +1,37 @@
 import { Section } from "@/components/site/ui";
 
+/** The Start workflow as the app runs it (agxp-frontend, 2026-12-11). */
 const STEPS = [
   {
-    title: "Context intake",
-    text: "You describe the challenge in your own words — the process, the people, what is not working.",
-    out: "Project context",
+    title: "Describe",
+    text: "Write your challenge in the Prompt Pad — or start from the Prompt Library, a sample prompt or a few quick questions.",
+    out: "Your project context",
   },
   {
-    title: "Profile choice",
-    text: "You choose who sits in the Consultant and the Coach seat. The profile sets the lens, not the process.",
-    out: "Your agent pair",
+    title: "Plan",
+    text: "AgentiX reads what you wrote, chooses the consultant and picks the methods that fit your project. You don’t choose anything.",
+    out: "Your consulting plan",
   },
   {
-    title: "Structured interview",
-    text: "Station by station, one question at a time, with follow-ups until there is a number or an example.",
-    out: "Structured answers",
+    title: "Write",
+    text: "Every method is drafted from your prompt, section by section. Each one shows how much it already covers and what is missing.",
+    out: "Your Consulting Methods document",
   },
   {
-    title: "Document generation",
-    text: "Goals, KPIs, named tools, a roadmap with owners and dates — the concept and the change plan, built from your answers.",
-    out: "Concept + change plan",
+    title: "Refine",
+    text: "Answer your consultant’s questions, or refine or rewrite any method. The document is updated from your answers.",
+    out: "A plan you can act on",
   },
 ];
 
 export function Method() {
   return (
     <Section
-      id="method"
-      kicker="Our Method"
-      path="/method"
-      title="Not a prompt. A method."
-      lede="How AgentiX turns an unstructured business problem into a plan your team can act on. The agents ask the questions — the decisions stay yours."
+      id="how"
+      kicker="How it works"
+      path="/how-it-works"
+      title="From one prompt to a finished plan."
+      lede="Four steps, and only the first one is yours. The decisions on budget, tools and people still are."
     >
       <ol className="steps">
         {STEPS.map((s, i) => (

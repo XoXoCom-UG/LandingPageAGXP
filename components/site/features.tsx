@@ -1,54 +1,61 @@
 import { Panel, Section, Tag } from "@/components/site/ui";
 
 /**
- * Features first, as the strategy board asks: three product panels with the
- * real profiles, stations and document blocks, then a plain list of what sets
- * the app apart. Every item here exists in the app today.
+ * Features, as the app works since the Start workflow refactor (agxp-frontend,
+ * 2026-12-10/11): there are no consultant types to choose any more — the app
+ * reads the prompt, picks an expertise profile and the methods (from the 86 in
+ * lib/method-registry.ts) and drafts the "Consulting Methods" document. Every
+ * item here exists in the app today; if the catalog changes, change this file.
  */
 const PROFILES = [
-  { name: "AI Strategy Consultant", focus: "Strategy & AI transformation", seat: "consultant" },
-  { name: "Business Analyst", focus: "Process & requirements", seat: "consultant" },
-  { name: "Solution Architect", focus: "Systems & integration", seat: "consultant" },
-  { name: "Change Management Coach", focus: "Change & adoption", seat: "coach" },
-  { name: "IT-Coaching Coach", focus: "IT coaching & enablement", seat: "coach" },
-] as const;
+  { name: "Strategy Consultant", focus: "Strategy & AI transformation" },
+  { name: "Business Analyst", focus: "Requirements & processes" },
+  { name: "Digital Transformation Manager", focus: "Roadmap & adoption" },
+  { name: "Data Scientist", focus: "Data & machine learning" },
+  { name: "Product Manager", focus: "Product & users" },
+  { name: "Solution Architect", focus: "Systems & integration" },
+  { name: "Enterprise Architect", focus: "Enterprise IT & governance" },
+  { name: "Startup CTO", focus: "Startup tech & shipping" },
+  { name: "Change Manager", focus: "Change & adoption" },
+];
 
-const CONSULTANT_STATIONS = ["Current process", "People & systems", "Pain points", "Target state", "Success metrics"];
-const COACH_STATIONS = ["Affected roles", "Mood & resistance", "Champions", "Skills & training", "Rollout"];
-
-const BLOCKS = [
-  { name: "KPI overview", tag: "Tiles" },
-  { name: "Today vs target", tag: "Bars" },
-  { name: "Roadmap", tag: "Timeline" },
-  { name: "Process flow", tag: "Diagram" },
-  { name: "Risks", tag: "Matrix" },
-  { name: "Stakeholders", tag: "Map" },
+const METHODS = [
+  "SWOT",
+  "As-Is / To-Be",
+  "Gap Analysis + Action Plan",
+  "Build / Buy / Partner Matrix",
+  "Use-Case Prioritization",
+  "Roadmap",
+  "SMART Goals",
+  "Scenario Planning",
+  "Lean Canvas",
+  "Data Readiness",
 ];
 
 const LIST = [
   {
-    title: "Two agents, one screen",
-    text: "Consultant and Coach work side by side on the same project. One plans the work, the other plans the people.",
+    title: "One prompt is enough",
+    text: "Write your problem the way you would explain it to a colleague. No forms, no settings, no choosing.",
   },
   {
-    title: "One question at a time",
-    text: "Never a list of questions. Two to four follow-ups per station, until it actually understands.",
+    title: "The plan is chosen for you",
+    text: "AgentiX reads your project, picks the consultant and the methods that fit it, and leaves out the rest.",
   },
   {
-    title: "Numbers, not adjectives",
-    text: "It keeps asking until you give it a number or a concrete example.",
+    title: "The document writes itself",
+    text: "Every method is drafted from your first prompt. You see what each one already covers and what is still missing.",
   },
   {
-    title: "Drawn, not written",
-    text: "Every document section leads with a graphic filled from your answers. Bullets underneath, no paragraphs.",
+    title: "Refine what matters",
+    text: "Answer your consultant’s questions, or refine or rewrite a single method. The document follows your answers.",
   },
   {
-    title: "Rebuilt on every change",
-    text: "Ask for a change and the whole document is regenerated — never a patched section.",
+    title: "An Assistant beside you",
+    text: "Select any term and ask the Assistant to explain it. No consulting vocabulary needed.",
   },
   {
-    title: "Memory across projects",
-    text: "Lessons from your last project carry into the next. Scoped to your account, never shared with other users.",
+    title: "German and English, desktop and phone",
+    text: "The app speaks both languages and installs on iPhone and Android from the home screen.",
   },
 ];
 
@@ -58,18 +65,36 @@ export function Features() {
       id="features"
       kicker="Features"
       path="/features"
-      title="Built for complex decisions."
-      lede="From the first description of your problem to a document you can take into a budget decision — structured in one place."
+      title="It does the work for you."
+      lede="You bring the problem. AgentiX brings the consultant, the plan and the document — and keeps them up to date as you answer."
     >
       <div className="grid-3">
-        <Panel label="Agent profiles" note="Pick who sits in each seat. Same interview, different lens.">
+        <Panel label="Prompt Pad" note="Where every project starts.">
+          <div className="pad">
+            <p className="pad-field">Type here to get an initial AgentiX consultation…</p>
+            <div className="pad-bar">
+              <span>Not sure what to write?</span>
+              <span className="pad-run">Run</span>
+            </div>
+          </div>
+          <ul className="blocks">
+            <li>
+              <b>Prompt Library</b>
+              <Tag tone="plain">Lists to fill in</Tag>
+            </li>
+            <li>
+              <b>Quick questions</b>
+              <Tag tone="plain">A few clicks</Tag>
+            </li>
+            <li>
+              <b>Sample prompts</b>
+              <Tag tone="plain">Use and edit</Tag>
+            </li>
+          </ul>
+        </Panel>
+
+        <Panel label="Your consultant" note="One expertise profile, chosen to fit your project.">
           <table className="table">
-            <thead>
-              <tr>
-                <th>Profile</th>
-                <th>Seat</th>
-              </tr>
-            </thead>
             <tbody>
               {PROFILES.map(p => (
                 <tr key={p.name}>
@@ -77,50 +102,33 @@ export function Features() {
                     <b>{p.name}</b>
                     <span>{p.focus}</span>
                   </td>
-                  <td>
-                    <Tag tone={p.seat === "consultant" ? "blue" : "violet"}>{p.seat}</Tag>
-                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
+          <p className="panel-foot">Plus simpler profiles for first ideas, in plain words.</p>
         </Panel>
 
-        <Panel label="Interview stations" note="Eight stations for the Consultant, six for the Coach.">
-          <div className="cols-2">
-            <div>
-              <p className="mini-head">
-                Consultant <Tag tone="blue">8</Tag>
-              </p>
-              <ul className="list-plain">
-                {CONSULTANT_STATIONS.map(s => (
-                  <li key={s}>{s}</li>
-                ))}
-                <li className="muted">+ 3 more</li>
-              </ul>
-            </div>
-            <div>
-              <p className="mini-head">
-                Coach <Tag tone="violet">6</Tag>
-              </p>
-              <ul className="list-plain">
-                {COACH_STATIONS.map(s => (
-                  <li key={s}>{s}</li>
-                ))}
-                <li className="muted">+ 1 more</li>
-              </ul>
-            </div>
-          </div>
-        </Panel>
-
-        <Panel label="Document output" note="Two documents: a transformation concept and a change plan.">
-          <ul className="blocks">
-            {BLOCKS.map(b => (
-              <li key={b.tag}>
-                <b>{b.name}</b>
-                <Tag tone="green">{b.tag}</Tag>
-              </li>
+        <Panel label="Consulting methods" note="86 proven methods. Your project gets the ones it needs.">
+          <ul className="chips">
+            {METHODS.map(m => (
+              <li key={m}>{m}</li>
             ))}
+            <li className="chip-more">+ 76 more</li>
+          </ul>
+          <ul className="blocks">
+            <li>
+              <b>Coverage per method</b>
+              <Tag tone="green">%</Tag>
+            </li>
+            <li>
+              <b>Refine</b>
+              <Tag tone="blue">one method</Tag>
+            </li>
+            <li>
+              <b>Write again</b>
+              <Tag tone="violet">from scratch</Tag>
+            </li>
           </ul>
         </Panel>
       </div>

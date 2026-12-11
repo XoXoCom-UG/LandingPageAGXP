@@ -12,16 +12,16 @@ const PILLARS = [
     text: "Your project data is used to run your project. Nothing is passed to advertisers.",
   },
   {
-    label: "Memory stays in your account",
-    text: "What an agent learns stays in your account. One user’s projects never teach another user’s agent.",
+    label: "Your projects, your account",
+    text: "Each project and its document belong to your account. Other users never see them.",
+  },
+  {
+    label: "No invented facts",
+    text: "Where a method would need outside research, it is clearly marked as preliminary instead of filled with made-up facts.",
   },
   {
     label: "Your decisions",
-    text: "The agents ask questions and structure answers. The call on budget, tools and people stays with you.",
-  },
-  {
-    label: "A result you keep",
-    text: "The concept and the change plan are documents you keep and take into your own processes.",
+    text: "AgentiX plans and writes. The call on budget, tools and people stays with you.",
   },
 ];
 

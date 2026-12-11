@@ -6,12 +6,11 @@ import { Panel, Section } from "@/components/site/ui";
  * an email, opened in the visitor's own mail app — nothing is submitted from
  * this page and nothing is stored.
  */
-const INCLUDED = [
-  { k: "Workspace", v: "1 per key" },
-  { k: "Agents", v: "Consultant + Coach" },
-  { k: "Agent profiles", v: "5" },
-  { k: "Interview stations", v: "14" },
-  { k: "Visual block types", v: "6" },
+/** The plans in the app (agxp-frontend lib/plans.ts): new projects a month. */
+const PLANS = [
+  { k: "Free", v: "1 new project a month" },
+  { k: "Mid", v: "4 new projects a month" },
+  { k: "Max", v: "15 new projects a month" },
 ];
 
 export function Access() {
@@ -21,12 +20,12 @@ export function Access() {
       kicker="Access"
       path="/beta"
       title="Closed beta. Keys handed out in batches."
-      lede="One key opens one workspace, with both agents in it. Write to us and we’ll add you to the next round."
+      lede="During the beta, a key opens your workspace in the app. Write to us and we’ll add you to the next round."
     >
       <div className="split">
-        <Panel label="What a key opens">
+        <Panel label="Plans in the app" note="Every project gets its own consultant and its own document.">
           <dl className="facts">
-            {INCLUDED.map(f => (
+            {PLANS.map(f => (
               <div key={f.k}>
                 <dt>{f.k}</dt>
                 <dd>{f.v}</dd>

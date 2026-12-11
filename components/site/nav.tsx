@@ -3,7 +3,8 @@ import { BETA_REQUEST } from "@/lib/links";
 
 const LINKS = [
   { href: "#features", label: "Features" },
-  { href: "#method", label: "Our Method" },
+  { href: "#how", label: "How it works" },
+  { href: "#examples", label: "Examples" },
   { href: "#data", label: "Your Data" },
   { href: "#access", label: "Access" },
 ];

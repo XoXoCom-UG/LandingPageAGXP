@@ -23,13 +23,15 @@ a conservative German SME and still catches the eye.
   in `components/site/` is a server component; the page is prerendered.
 - **One eye-catcher**, and it is static: the blue–violet–amber spectrum behind
   the hero panel (`.spectrum` in `app/globals.css`), drawn once in CSS.
-- **Sections:** hero with a product panel → Features (`/features`) → Our Method
-  (`/method`) → Your Data (`/data`) → Access (`/beta`).
-- **Content is copied from the product:** the five profiles match the seeded
-  `agents` rows in `agxp-frontend/supabase/seed.sql`; the stations and the six
-  document block types match `agxp-frontend/lib/deliverables.ts`. If those
-  change, change `components/site/features.tsx` and the counts in
-  `components/site/access.tsx`.
+- **Sections:** hero with a product panel → Features (`/features`) → How it
+  works (`/how-it-works`) → Examples → Your Data (`/data`) → Access (`/beta`).
+- **Content follows the app as it works since the Start workflow refactor**
+  (agxp-frontend, 2026-12-10/11): one prompt, the app chooses the consultant
+  and the methods, and drafts the "Consulting Methods" document. The profiles
+  and method names come from `lib/agent-types.ts` and `lib/method-registry.ts`
+  (86 methods), the examples from `lib/success-examples.ts`, the plan limits
+  from `lib/plans.ts`. If those change, change `components/site/features.tsx`,
+  `examples.tsx`, `hero.tsx` and `access.tsx`.
 
 ## Legal (Germany / EU)
 
@@ -55,9 +57,8 @@ that** — update `components/legal/privacy.tsx` and add real opt-in consent.
    `https://agentixprojects.com`. Correct it if the domain differs.
 3. **Open Graph image.** There is none yet; social previews will fall back to
    text only.
-4. **Check the profiles are current.** `components/site/features.tsx` lists the
-   five agents seeded in `supabase/seed.sql`. Add any missing profiles there
-   and update the counts in `components/site/access.tsx`.
+4. **Check the product facts are current** — profiles, method count, examples
+   and plan limits (see "How the page is built").
 5. **Claims are advertising.** The hero used to promise a "100% private
    service — no user data is visible", which was not literally true (§ 5 UWG).
    Keep every promise on the page something the product actually does.

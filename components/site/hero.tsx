@@ -2,17 +2,20 @@ import { BETA_REQUEST } from "@/lib/links";
 import { Tag } from "@/components/site/ui";
 
 /**
- * The hero: the promise in two lines, two buttons, and one product panel that
- * shows the whole idea at once — a challenge goes in, the interview works it
- * through, two documents come out. The eye-catcher is static: a spectrum of
- * light behind the panel, drawn once in CSS.
+ * The hero: the promise, two buttons, and one product panel that shows the
+ * whole flow as the app runs it today (Start workflow, agxp-frontend
+ * 2026-12-11) — one prompt goes in, the app picks the consultant and its
+ * methods, and every method is drafted from that prompt. The example is the
+ * app's own "Less bread thrown away" success example (lib/success-examples.ts)
+ * with the Data Scientist's real primary methods. The eye-catcher is static: a
+ * spectrum of light behind the panel, drawn once in CSS.
  */
-const STATIONS = [
-  { name: "Current process", state: "done" },
-  { name: "People & systems", state: "done" },
-  { name: "Pain points", state: "active" },
-  { name: "Target state", state: "open" },
-  { name: "Success metrics", state: "open" },
+const METHODS = ["Problem Framing", "Data Readiness", "Model Options", "Lexicon"];
+
+const SECTIONS = [
+  { name: "Problem Framing", pct: 80, tone: "green", state: "drafted" },
+  { name: "Data Readiness", pct: 55, tone: "amber", state: "1 question open" },
+  { name: "Model Options", pct: 70, tone: "green", state: "drafted" },
 ] as const;
 
 export function Hero() {
@@ -25,93 +28,84 @@ export function Hero() {
         </p>
 
         <h1 className="h1">
-          Your transformation project.
+          Describe your project.
           <br />
-          Planned with an AI Consultant and an AI Coach.
+          AgentiX does the consulting.
         </h1>
 
         <p className="hero-sub">
-          Describe your IT, AI or business challenge. Two AI agents interview you station by station
-          and turn your answers into a transformation concept and a change plan.
+          Type your challenge in your own words. AgentiX chooses the right consultant, picks the
+          methods your project needs and writes the whole document for you — from your first prompt.
         </p>
 
         <div className="hero-cta">
           <a href={BETA_REQUEST} className="btn btn-primary">
             Request a beta key
           </a>
-          <a href="#features" className="btn btn-ghost">
-            Explore the features
+          <a href="#how" className="btn btn-ghost">
+            See how it works
           </a>
         </div>
 
         <div className="hero-stage">
           <div className="spectrum" aria-hidden="true" />
 
-          <div className="flow" role="img" aria-label="Example: a challenge goes in, the interview works through it, two documents come out">
+          <div
+            className="flow"
+            role="img"
+            aria-label="Example: one prompt goes in, AgentiX picks a Data Scientist and four methods, and drafts every method from the prompt"
+          >
             <div className="flow-col">
-              <p className="flow-head">Input challenge</p>
+              <p className="flow-head">Your prompt</p>
               <blockquote className="flow-quote">
-                &bdquo;How do we bring generative AI into our B2B sales process without putting our core
-                IT at risk?&ldquo;
+                &bdquo;We run 12 bakeries with 80 employees, and today we throw away too much bread. We
+                want AI to predict how much each shop should bake every day.&ldquo;
               </blockquote>
-              <dl className="flow-meta-list">
-                <div>
-                  <dt>Input</dt>
-                  <dd>Your own words</dd>
-                </div>
-                <div>
-                  <dt>Consultant</dt>
-                  <dd>AI Strategy Consultant</dd>
-                </div>
-                <div>
-                  <dt>Coach</dt>
-                  <dd>Change Management Coach</dd>
-                </div>
-              </dl>
+              <div className="flow-run">
+                <span>Run</span>
+                <kbd>Ctrl + Enter</kbd>
+              </div>
             </div>
 
             <div className="flow-col">
               <p className="flow-head">
-                Interview <span className="flow-meta">station 3 of 8</span>
+                Your consultant <span className="flow-meta">chosen for you</span>
               </p>
-              <ul className="stations">
-                {STATIONS.map(s => (
-                  <li key={s.name} className={`station is-${s.state}`}>
-                    <span className="station-mark" />
-                    {s.name}
-                    {s.state === "active" && <em>asking…</em>}
+              <div className="flow-result">
+                <b>Data Scientist</b>
+                <Tag tone="blue">Data &amp; ML</Tag>
+              </div>
+              <ol className="method-list">
+                {METHODS.map((m, i) => (
+                  <li key={m}>
+                    <span>{i + 1}</span>
+                    {m}
                   </li>
                 ))}
-              </ul>
-              <div className="progress" aria-hidden="true">
-                <span style={{ width: "38%" }} />
-              </div>
+              </ol>
+              <p className="flow-foot">4 of 86 methods, picked for this project</p>
             </div>
 
             <div className="flow-col">
-              <p className="flow-head">Output</p>
-              <div className="flow-result">
-                <b>Transformation concept</b>
-                <Tag tone="blue">Consultant</Tag>
-              </div>
-              <div className="flow-result">
-                <b>Change plan</b>
-                <Tag tone="violet">Coach</Tag>
-              </div>
-              <ul className="flow-docs">
-                <li>
-                  <DocIcon /> Goals &amp; KPIs <Tag tone="green">ready</Tag>
-                </li>
-                <li>
-                  <DocIcon /> Roadmap with owners <Tag tone="amber">drafting</Tag>
-                </li>
-                <li>
-                  <DocIcon /> Risks &amp; stakeholders <Tag tone="amber">drafting</Tag>
-                </li>
+              <p className="flow-head">Your document</p>
+              <ul className="doc-sections">
+                {SECTIONS.map(s => (
+                  <li key={s.name}>
+                    <div className="doc-row">
+                      <DocIcon />
+                      <b>{s.name}</b>
+                      <Tag tone={s.tone}>{s.state}</Tag>
+                    </div>
+                    <div className="progress" aria-hidden="true">
+                      <span style={{ width: `${s.pct}%` }} />
+                    </div>
+                  </li>
+                ))}
               </ul>
+              <p className="flow-foot">Written in full from the first prompt</p>
             </div>
           </div>
-          <p className="stage-caption">Illustrative example of one project in the app.</p>
+          <p className="stage-caption">Illustrative example, based on one of the app&rsquo;s sample prompts.</p>
         </div>
       </div>
     </section>

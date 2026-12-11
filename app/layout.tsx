@@ -17,29 +17,29 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://agentixprojects.com"),
-  title: "AgentiX Projects — AI Consultant and AI Coach for your transformation project",
+  title: "AgentiX Projects — Describe your project. AgentiX does the consulting.",
   description:
-    "Describe your challenge. An AI Consultant and an AI Coach interview you station by station and turn your answers into a transformation concept and a change plan.",
+    "Type your challenge in your own words. AgentiX chooses the right consultant, picks the consulting methods your project needs and writes the whole document for you.",
   applicationName: "AgentiX Projects",
   keywords: [
     "AgentiX Projects",
     "AgXP",
     "AI consultant",
-    "AI change coach",
-    "transformation concept",
-    "change plan",
+    "consulting methods",
+    "AI consulting",
+    "project planning",
   ],
   openGraph: {
     title: "AgentiX Projects",
     description:
-      "An AI Consultant and an AI Coach, working your transformation project through with you. Currently in closed beta.",
+      "Describe your project. AgentiX chooses the consultant, picks the methods and writes the document. Currently in closed beta.",
     type: "website",
     siteName: "AgentiX Projects",
   },
   twitter: {
     card: "summary_large_image",
     title: "AgentiX Projects",
-    description: "An AI Consultant and an AI Coach, working your transformation project through with you.",
+    description: "Describe your project. AgentiX chooses the consultant, picks the methods and writes the document.",
   },
   icons: {
     icon: [{ url: "/mark.svg", type: "image/svg+xml" }],
